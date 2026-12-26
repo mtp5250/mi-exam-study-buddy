@@ -63,4 +63,354 @@ react/cjs/react-jsx-runtime.production.js:
    * This source code is licensed under the MIT license found in the
    * LICENSE file in the root directory of this source tree.
    *)
-*/</script></body></html>
+*/</script><script>
+(function () {
+  if (window.__noriPauseAsk) return;
+  window.__noriPauseAsk = true;
+
+  var BANK = [
+    {q:"How many square feet are in one acre?", hints:["Think about the standard acre conversion used on the exam.","One acre is a fixed number of square feet, not 40,000 and not a mile.","One acre is 43,560 square feet."], formula:"1 acre = 43,560 square feet"},
+    {q:"How many acres are in a section?", hints:["A section is one square mile.","A square mile contains 640 acres.","A section is 640 acres."], formula:"1 section = 1 square mile = 640 acres"},
+    {q:"A home sells for 240,000 dollars at a 5 percent commission. What is the total commission?", hints:["Commission is the sale price times the commission rate.","Change 5 percent to 0.05, then multiply by 240,000.","240,000 times 0.05 is 12,000."], formula:"Commission = sale price x rate"},
+    {q:"A 425,000 dollar sale at 5.5 percent, split evenly between brokerages, with the listing agent getting 70 percent of the listing side. What does the agent earn?", hints:["Find the total commission first, then split it, then take the agent's share.","Total commission is 425,000 times 0.055. Half of that is the listing side. The agent gets 70 percent of that half.","The total is 23,375. Half is 11,687.50, and 70 percent of that is 8,181.25."], formula:"Agent share = price x rate x brokerage split x agent split"},
+    {q:"Two points on a 196,000 dollar loan cost how much?", hints:["Points are based on the loan amount, not the sale price.","One point is 1 percent of the loan, so two points are 2 percent.","2 percent of 196,000 is 3,920."], formula:"Points cost = loan amount x (points x 1%)"},
+    {q:"The price is 250,000, the appraisal is 245,000, and the loan is 80 percent L T V. What is the maximum loan?", hints:["Loan to value uses the lower of price or appraised value.","The lower value is 245,000. Multiply that by 80 percent.","245,000 times 0.80 is 196,000."], formula:"Maximum loan = LTV x the lower of price or appraised value"},
+    {q:"A 300,000 dollar loan at 5 percent. What is the first month's interest?", hints:["The 5 percent rate is annual. The question asks for one month.","Annual interest is 300,000 times 0.05. Divide that by 12.","15,000 divided by 12 is 1,250."], formula:"Monthly interest = loan balance x annual rate / 12"},
+    {q:"N O I is 66,000 dollars and the cap rate is 6 percent. What is the value?", hints:["Value and cap rate are inverses. Do not subtract debt service.","Value equals net operating income divided by the cap rate.","66,000 divided by 0.06 is 1,100,000."], formula:"Value = NOI / cap rate"},
+    {q:"A seller wants to net 190,000 dollars after a 5 percent commission. What's the minimum price?", hints:["The seller keeps 95 percent of the price if commission is 5 percent.","Divide the net amount by one minus the commission rate. Do not add 5 percent onto the net.","190,000 divided by 0.95 is 200,000."], formula:"Price = net / (1 - commission rate)"},
+    {q:"A home is worth 180,000 dollars after losing 10 percent. What was its original value?", hints:["After a 10 percent loss, 180,000 is 90 percent of the original.","Divide the current value by 0.90. Do not add 10 percent of 180,000.","180,000 divided by 0.9 is 200,000."], formula:"Original value = current value / (1 - percent lost)"},
+    {q:"Taxable value is 120,000 dollars at 45 mills. What's the annual tax?", hints:["A mill is one dollar per thousand dollars of taxable value.","Divide taxable value by 1,000, then multiply by the mills.","120 times 45 is 5,400."], formula:"Tax = (taxable value / 1,000) x mills"},
+    {q:"What is the total Michigan state plus county transfer tax on a 400,000 dollar sale in a typical county?", hints:["Transfer tax is charged per 500 dollars or fraction of 500.","In a typical county, state plus county is 4 dollars 30 cents per 500, or 8 dollars 60 cents per thousand.","400,000 divided by 500 is 800 units. 800 times 4.30 is 3,440."], formula:"Units = sale price / 500, rounded up. Tax = units x rate per 500"},
+    {q:"For transfer tax on 187,300 dollars, how many 500 dollar units do you use?", hints:["Count each 500 dollars, and any leftover fraction counts as a full unit.","187,300 divided by 500 is 374.6.","Round 374.6 up to 375."], formula:"Units = sale price / 500, rounded up to the next whole unit"},
+    {q:"Taxes in arrears are prorated at closing. Who gets the credit?", hints:["In arrears means the taxes have not been paid yet for the seller's time.","The seller owes for the days they owned the property, so the seller is debited.","The buyer gets the credit."], formula:"Taxes in arrears: debit seller, credit buyer. Taxes paid in advance: debit buyer, credit seller"},
+    {q:"Annual taxes of 2,190 dollars are unpaid, on a 365 day year, closing April 30, with the seller owning the closing day. What's the proration?", hints:["Find the daily tax, then count the seller's days, including the closing day if the question says so.","2,190 divided by 365 is 6 dollars a day. January through April 30 is 120 days.","6 times 120 is 720, credited to the buyer."], formula:"Daily amount = annual amount / days in year. Proration = daily amount x days owed"},
+    {q:"A 12 by 15 foot room, with carpet at 30 dollars per square yard. What's the cost?", hints:["The price is per square yard, so convert square feet to square yards.","Area is 12 times 15 = 180 square feet. One square yard is 9 square feet.","180 divided by 9 is 20 square yards. 20 times 30 is 600."], formula:"Square yards = square feet / 9. Cost = square yards x price per square yard"},
+    {q:"How many pre-licensing hours does a Michigan salesperson need?", hints:["Michigan sets a clock-hour requirement before the salesperson exam.","The requirement includes hours on civil rights and equal opportunity in housing.","40 hours, including at least 4 of civil rights."], formula:"Salesperson pre-licensing: 40 clock hours, including at least 4 on civil rights"},
+    {q:"What C E is required per 3 year cycle?", hints:["Continuing education is measured over a 3 year license cycle, with yearly law and fair housing pieces.","Look for 18 hours total, not 12 or 24.","18 hours, with at least 2 hours of law and 1 hour of fair housing every year."], formula:"CE: 18 hours per 3 year cycle, including 2 law and 1 fair housing each year"},
+    {q:"How long must you keep C E records?", hints:["Record retention is counted after you certify at renewal.","It is longer than 1 year and shorter than 7.","At least 4 years."], formula:"Keep CE records at least 4 years after certifying at renewal"},
+    {q:"How long are passing exam results valid?", hints:["Passing results do not stay valid for the whole pre-licensing period.","LARA gives a one year window from the date you pass.","1 year."], formula:"Passing exam results are valid for 1 year"},
+    {q:"How many voting members sit on the board?", hints:["The board has both licensees and public members. The director does not vote.","There are 6 licensees and 3 public voting members.","9 voting members."], formula:"Board: 9 voting members, 6 licensees and 3 public. Director is nonvoting"},
+    {q:"What is the maximum administrative fine under the Occupational Code?", hints:["This is the Occupational Code administrative fine, not a criminal penalty.","The maximum is 10,000 dollars.","10,000 dollars."], formula:"Maximum administrative fine: 10,000 dollars"},
+    {q:"After a revocation, how long before you can apply again?", hints:["A revocation has a waiting period before a new application.","The wait is at least 3 years after the final order.","At least 3 years."], formula:"After revocation: wait at least 3 years after the final order"},
+    {q:"A salesperson leaves. How quickly must the broker return the license to the department?", hints:["This is about returning the license, not depositing earnest money.","The deadline is measured in days, and it is not 2 banking days.","Within 5 days."], formula:"Broker returns a departing salesperson's license within 5 days"},
+    {q:"Can a salesperson accept a bonus directly from a seller?", hints:["Think about who is allowed to pay a salesperson.","Compensation comes through the employing broker.","No, only from the employing broker."], formula:"A salesperson is paid only by the employing broker"},
+    {q:"Earnest money payable to the broker must be deposited when?", hints:["The clock starts after notice of acceptance, not merely when the money is received.","The deposit deadline is in banking days.","Within 2 banking days after notice of acceptance by all parties."], formula:"Deposit earnest money within 2 banking days after notice of acceptance"},
+    {q:"How much of its own money may a broker keep in each trust account?", hints:["Commingling is generally prohibited, with a small recorded exception.","The exception is for bank charges or minimum balances.","Up to 2,000 dollars per trust account."], formula:"Broker may keep up to 2,000 dollars of its own money in each trust account"},
+    {q:"When must the written agency disclosure be given?", hints:["The disclosure is tied to confidential information, not to closing.","It has to come before the client shares confidential information.","Before confidential information is disclosed."], formula:"Written agency disclosure: before confidential information is disclosed"},
+    {q:"What does dual agency require?", hints:["Dual agency needs agreement from both sides, and it must be written.","Verbal notice is not enough.","Informed written consent of both buyer and seller."], formula:"Dual agency: informed written consent of both parties"},
+    {q:"With no written designated agency agreement, who represents the client?", hints:["Designated agency has to be in writing to limit who represents the client.","Without that writing, representation is not limited to one agent.","The broker and all affiliated licensees."], formula:"No written designated agency agreement: the broker and all affiliated licensees represent the client"},
+    {q:"A seller disclosure is delivered late, in person. How long does the buyer have to terminate?", hints:["The termination window depends on how the late disclosure was delivered.","In person is the shorter window. Registered mail is longer.","72 hours if delivered in person."], formula:"Late seller disclosure: 72 hours if in person, 120 hours by registered mail"},
+    {q:"The Seller Disclosure Act applies to how many units?", hints:["The act is aimed at smaller residential property.","It covers 1 to 4 residential dwelling units.","1 to 4 residential units."], formula:"Seller Disclosure Act: 1 to 4 residential dwelling units"},
+    {q:"Who is liable for the Michigan state transfer tax?", hints:["Transfer tax is the responsibility of the person conveying the property.","That is the seller or grantor, not the buyer or the broker.","The seller or grantor."], formula:"Seller or grantor is liable for Michigan state transfer tax"},
+    {q:"Which of these is protected by Elliott-Larsen's housing section but not listed in the federal Fair Housing Act?", hints:["Michigan adds protected classes that federal fair housing does not list.","Race and national origin are federal. Look for the Michigan addition.","Marital status. Michigan also adds age, sexual orientation, and gender identity or expression."], formula:"Michigan adds age, marital status, sexual orientation, and gender identity or expression"},
+    {q:"Source of income protection applies to landlords with how many units?", hints:["This protection does not apply to every landlord.","It applies once the landlord has enough units, counting related entities.","Landlords with 5 or more units."], formula:"Source of income: landlords with 5 or more units"},
+    {q:"What must a real estate ad include?", hints:["Advertising rules focus on identifying the broker.","The salesperson's license number and the commission rate are not the required items.","The broker's licensed name and a phone number or street address."], formula:"Ads: broker's licensed or assumed name, plus a phone number or street address"},
+    {q:"What's the filing deadline for a complaint under section 2512?", hints:["The complaint deadline is longer than 6 months and shorter than 3 years.","It runs from the violation or from completion of the transaction, whichever is later.","18 months."], formula:"Complaint deadline under section 2512: 18 months"}
+  ];
+
+  var FORMULAS = [
+    "1 acre = 43,560 square feet",
+    "1 section = 640 acres",
+    "1 square yard = 9 square feet",
+    "Commission = sale price x rate",
+    "Price to net a target = (net + costs) / (1 - commission rate)",
+    "LTV loan = LTV x the lower of price or appraised value",
+    "Monthly interest = balance x annual rate / 12",
+    "1 point = 1% of the loan amount",
+    "Value = NOI / cap rate",
+    "Tax = (taxable value / 1,000) x mills",
+    "Transfer tax units = price / 500, rounded up",
+    "Daily proration = annual amount / days in year, times days owed"
+  ];
+
+  var state = { open: false, hintLevel: 0, question: "", pausedSpeech: false };
+  var recog = null;
+
+  function norm(s) {
+    return String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+  }
+
+  function currentQuestion() {
+    var nodes = document.querySelectorAll("p, h2, h3, div, span");
+    var best = "";
+    for (var i = 0; i < nodes.length; i++) {
+      var el = nodes[i];
+      if (el.closest && el.closest("#nori-pa")) continue;
+      if (el.children && el.children.length > 2) continue;
+      var txt = (el.textContent || "").trim();
+      if (txt.length < 12 || txt.length > 280) continue;
+      for (var j = 0; j < BANK.length; j++) {
+        if (norm(txt) === norm(BANK[j].q) || norm(txt).indexOf(norm(BANK[j].q)) !== -1) {
+          return BANK[j].q;
+        }
+      }
+    }
+    return best;
+  }
+
+  function findItem(text) {
+    var n = norm(text);
+    if (!n) return null;
+    var hit = null;
+    var best = 0;
+    for (var i = 0; i < BANK.length; i++) {
+      var qn = norm(BANK[i].q);
+      if (n.indexOf(qn) !== -1 || qn.indexOf(n) !== -1) return BANK[i];
+      var words = qn.split(" ").filter(function (w) { return w.length > 3; });
+      var score = 0;
+      for (var k = 0; k < words.length; k++) if (n.indexOf(words[k]) !== -1) score++;
+      if (score > best && score >= 3) { best = score; hit = BANK[i]; }
+    }
+    return hit;
+  }
+
+  function pauseMedia() {
+    try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {}
+    var media = document.querySelectorAll("audio, video");
+    for (var i = 0; i < media.length; i++) {
+      try { media[i].pause(); } catch (e) {}
+    }
+  }
+
+  function addMsg(who, text) {
+    var log = document.getElementById("nori-pa-log");
+    var row = document.createElement("div");
+    row.className = "nori-pa-msg " + who;
+    row.textContent = text;
+    log.appendChild(row);
+    log.scrollTop = log.scrollHeight;
+  }
+
+  function speak(text) {
+    try {
+      if (!window.speechSynthesis) return;
+      var u = new SpeechSynthesisUtterance(text);
+      u.lang = "en-US";
+      window.speechSynthesis.speak(u);
+    } catch (e) {}
+  }
+
+  function refreshQuestion() {
+    var q = currentQuestion();
+    if (q && q !== state.question) {
+      var changed = !!state.question;
+      state.question = q;
+      state.hintLevel = 0;
+      if (changed) {
+        var log = document.getElementById("nori-pa-log");
+        if (log) log.innerHTML = "";
+        addMsg("bot", "New question. Ask for a hint, the formula, or a walkthrough.");
+      }
+    } else if (q) {
+      state.question = q;
+    }
+    var label = document.getElementById("nori-pa-q");
+    label.textContent = state.question ? ("Current question: " + state.question) : "I could not see the current question. You can type it, or ask about a formula.";
+  }
+
+  function openPanel(fromVoice) {
+    pauseMedia();
+    state.open = true;
+    document.getElementById("nori-pa-panel").hidden = false;
+    document.getElementById("nori-pa-launch").setAttribute("aria-expanded", "true");
+    refreshQuestion();
+    if (!document.getElementById("nori-pa-log").children.length) {
+      addMsg("bot", "Paused. Ask me about this question, ask for a hint, or ask for the formula. I will not jump to the answer unless you ask for it.");
+    } else if (fromVoice) {
+      addMsg("bot", "Paused. What do you want to work through?");
+    }
+    document.getElementById("nori-pa-input").focus();
+  }
+
+  function closePanel() {
+    state.open = false;
+    document.getElementById("nori-pa-panel").hidden = true;
+    document.getElementById("nori-pa-launch").setAttribute("aria-expanded", "false");
+    try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {}
+  }
+
+  function nextHint(reveal) {
+    refreshQuestion();
+    var item = findItem(state.question);
+    if (!item) {
+      addMsg("bot", "I need the question in front of you before I can hint. Start the quiz, or type the question.");
+      return;
+    }
+    if (reveal) {
+      addMsg("bot", "Walkthrough: " + item.hints[item.hints.length - 1]);
+      speak(item.hints[item.hints.length - 1]);
+      return;
+    }
+    if (state.hintLevel >= item.hints.length - 1) {
+      addMsg("bot", "That was the last hint before the full walkthrough. Tap Walk me through it if you want the steps and the answer.");
+      return;
+    }
+    var hint = item.hints[state.hintLevel];
+    state.hintLevel += 1;
+    addMsg("bot", "Hint " + state.hintLevel + ": " + hint);
+    speak(hint);
+  }
+
+  function answerAsk(raw) {
+    var text = String(raw || "").trim();
+    if (!text) return;
+    addMsg("you", text);
+    var n = norm(text);
+    if (/\b(resume|continue|go back)\b/.test(n)) {
+      addMsg("bot", "Resuming the quiz.");
+      closePanel();
+      return;
+    }
+    refreshQuestion();
+    if (/\bformula/.test(n) || /\bformulas\b/.test(n)) {
+      var itemF = findItem(state.question + " " + text);
+      var line = itemF ? itemF.formula : FORMULAS.join(" | ");
+      addMsg("bot", line);
+      speak(line);
+      return;
+    }
+    if (/\b(walk me through|show the answer|what is the answer|give me the answer|explain the answer)\b/.test(n)) {
+      nextHint(true);
+      return;
+    }
+    if (/\bhint\b/.test(n) || /\bhelp\b/.test(n) || /\bstuck\b/.test(n) || /\bdon t understand\b/.test(n) || /\bdont understand\b/.test(n)) {
+      nextHint(false);
+      return;
+    }
+    var item = findItem(text) || findItem(state.question);
+    if (item) {
+      if (state.hintLevel === 0) {
+        state.hintLevel = 1;
+        addMsg("bot", "Let's work it without giving it away yet. " + item.hints[0] + " Ask for another hint, the formula, or say walk me through it.");
+        speak(item.hints[0]);
+      } else {
+        nextHint(false);
+      }
+      return;
+    }
+    addMsg("bot", "I can help with the question on the screen. Ask for a hint, the formula, or a step by step walkthrough.");
+  }
+
+  function startMic() {
+    var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    var status = document.getElementById("nori-pa-status");
+    if (!SR) {
+      status.textContent = "Voice input is not supported here. Type your question instead. Chrome or Edge work best for voice.";
+      return;
+    }
+    if (recog) {
+      try { recog.stop(); } catch (e) {}
+      recog = null;
+      status.textContent = "";
+      return;
+    }
+    recog = new SR();
+    recog.lang = "en-US";
+    recog.interimResults = false;
+    recog.onresult = function (ev) {
+      var said = ev.results[0][0].transcript || "";
+      status.textContent = "Heard: " + said;
+      if (!state.open && /\bpause\b/.test(norm(said))) {
+        openPanel(true);
+        return;
+      }
+      if (state.open) answerAsk(said);
+    };
+    recog.onerror = function () {
+      status.textContent = "Microphone unavailable. Type your question, or allow the mic.";
+      recog = null;
+    };
+    recog.onend = function () { recog = null; };
+    status.textContent = "Listening. Say your question, or say pause.";
+    try { recog.start(); } catch (e) { status.textContent = "Could not start the microphone."; recog = null; }
+  }
+
+  function build() {
+    var css = document.createElement("style");
+    css.textContent = [
+      "#nori-pa-launch{position:fixed;right:12px;bottom:12px;z-index:9998;background:#1a5fb4;color:#fff;border:0;border-radius:999px;padding:12px 16px;font:600 15px system-ui,sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.25)}",
+      "#nori-pa-panel{position:fixed;right:12px;bottom:64px;z-index:9999;width:min(420px,calc(100vw - 24px));max-height:min(78vh,640px);overflow:auto;background:#fff;border:1px solid #c5d4ea;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.18);padding:12px;font:15px/1.45 system-ui,sans-serif;color:#122}",
+      "#nori-pa-panel[hidden]{display:none}",
+      "#nori-pa-panel h2{margin:0 0 6px;font-size:18px}",
+      "#nori-pa-q{background:#eef4ff;padding:8px;border-radius:8px;margin:8px 0}",
+      "#nori-pa-log{min-height:80px;max-height:220px;overflow:auto;border:1px solid #e3e8ef;border-radius:8px;padding:8px;margin:8px 0}",
+      ".nori-pa-msg{margin:6px 0;padding:6px 8px;border-radius:8px}",
+      ".nori-pa-msg.bot{background:#f4f7fb}",
+      ".nori-pa-msg.you{background:#e8f5e9}",
+      "#nori-pa-panel button{font-size:14px;margin:3px 3px 3px 0;padding:8px 10px;border-radius:8px;border:1px solid #888;background:#fff}",
+      "#nori-pa-panel button.primary{background:#1a5fb4;color:#fff;border-color:#1a5fb4}",
+      "#nori-pa-input{width:100%;box-sizing:border-box;padding:8px;border:1px solid #888;border-radius:8px;font:15px system-ui,sans-serif}",
+      "#nori-pa-scratch{width:100%;box-sizing:border-box;min-height:70px;margin-top:6px;padding:8px;border:1px solid #bbb;border-radius:8px;font:15px system-ui,sans-serif}",
+      "#nori-pa-status{font-size:13px;color:#444;margin-top:4px}"
+    ].join("");
+    document.head.appendChild(css);
+
+    var launch = document.createElement("button");
+    launch.id = "nori-pa-launch";
+    launch.type = "button";
+    launch.textContent = "Pause & Ask";
+    launch.setAttribute("aria-expanded", "false");
+    launch.addEventListener("click", function () {
+      if (state.open) closePanel();
+      else openPanel(false);
+    });
+    document.body.appendChild(launch);
+
+    var panel = document.createElement("div");
+    panel.id = "nori-pa-panel";
+    panel.hidden = true;
+    panel.setAttribute("role", "dialog");
+    panel.setAttribute("aria-label", "Pause and Ask tutor");
+    panel.innerHTML = [
+      "<h2>Pause & Ask</h2>",
+      "<p>Pause the quiz and work through the question. Hints come first. The answer stays hidden until you ask for the walkthrough.</p>",
+      "<div id='nori-pa-q'></div>",
+      "<div id='nori-pa-log' aria-live='polite'></div>",
+      "<div>",
+      "<button type='button' id='nori-pa-hint'>Hint</button>",
+      "<button type='button' id='nori-pa-formula'>Formula</button>",
+      "<button type='button' id='nori-pa-walk'>Walk me through it</button>",
+      "</div>",
+      "<label for='nori-pa-input'>Ask by typing</label>",
+      "<input id='nori-pa-input' type='text' placeholder='Ask a question, or type hint'>",
+      "<div>",
+      "<button type='button' class='primary' id='nori-pa-send'>Ask</button>",
+      "<button type='button' id='nori-pa-mic'>Ask by voice</button>",
+      "<button type='button' id='nori-pa-resume'>Resume quiz</button>",
+      "</div>",
+      "<div id='nori-pa-status'></div>",
+      "<label for='nori-pa-scratch'>Scratchpad</label>",
+      "<textarea id='nori-pa-scratch' placeholder='Work the numbers here'></textarea>"
+    ].join("");
+    document.body.appendChild(panel);
+
+    document.getElementById("nori-pa-hint").addEventListener("click", function () { nextHint(false); });
+    document.getElementById("nori-pa-walk").addEventListener("click", function () { nextHint(true); });
+    document.getElementById("nori-pa-formula").addEventListener("click", function () {
+      refreshQuestion();
+      var item = findItem(state.question);
+      var line = item ? item.formula : FORMULAS.join(" | ");
+      addMsg("bot", line);
+      speak(line);
+    });
+    document.getElementById("nori-pa-send").addEventListener("click", function () {
+      var input = document.getElementById("nori-pa-input");
+      answerAsk(input.value);
+      input.value = "";
+    });
+    document.getElementById("nori-pa-input").addEventListener("keydown", function (ev) {
+      if (ev.key === "Enter") {
+        ev.preventDefault();
+        document.getElementById("nori-pa-send").click();
+      }
+    });
+    document.getElementById("nori-pa-mic").addEventListener("click", startMic);
+    document.getElementById("nori-pa-resume").addEventListener("click", closePanel);
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", build);
+  else build();
+})();
+
+</script>
+</body></html>
